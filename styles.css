@@ -1,52 +1,56 @@
 /* ================= VARIABLES ================= */
+/* Variables globales para colores, sombras, degradados, radios y transiciones */
 :root {
-  --color-primary: #10b981;
-  --color-secondary: #3b82f6;
-  --color-accent: #f59e0b;
-  --color-dark: #1f2937;
-  --color-light: #f5f6fa;
+  --color-primary: #10b981;       /* Verde principal */
+  --color-secondary: #3b82f6;     /* Azul */
+  --color-accent: #f59e0b;        /* Naranja */
+  --color-dark: #1f2937;          /* Gris oscuro */
+  --color-light: #f5f6fa;         /* Fondo claro */
 
-  --shadow-lg: 0 15px 35px rgba(0, 0, 0, 0.12);
-  --shadow-hover: 0 25px 50px rgba(0, 0, 0, 0.18);
+  --shadow-lg: 0 15px 35px rgba(0, 0, 0, 0.12);    /* Sombra grande */
+  --shadow-hover: 0 25px 50px rgba(0, 0, 0, 0.18); /* Sombra al hover */
 
-  --gradient: linear-gradient(90deg, var(--color-primary), var(--color-secondary), var(--color-accent));
+  --gradient: linear-gradient(90deg, var(--color-primary), var(--color-secondary), var(--color-accent)); /* Degradado de colores */
 
-  --radius: 25px;
-  --transition: all 0.4s ease;
+  --radius: 25px;           /* Bordes redondeados */
+  --transition: all 0.4s ease; /* Transición general */
 }
 
 /* ================= RESET ================= */
+/* Elimina márgenes/paddings por defecto y ajusta el box model */
 * { margin: 0; padding: 0; box-sizing: border-box; }
+
 html { scroll-behavior: smooth; font-size: 100%; }
+
 body {
-  font-family: "Segoe UI", Arial, sans-serif;
-  line-height: 1.7;
-  color: #333;
-  background: var(--color-light);
-  overflow-x: hidden;
+  font-family: "Segoe UI", Arial, sans-serif; /* Fuente */
+  line-height: 1.7;                          /* Espaciado entre líneas */
+  color: #333;                               /* Texto base */
+  background: var(--color-light);            /* Fondo claro */
+  overflow-x: hidden;                        /* Evita scroll lateral */
 }
 
 /* ================= NAVBAR ================= */
 .navbar {
-  position: fixed;
+  position: fixed;         /* Siempre arriba */
   top: 0; width: 100%;
-  background: rgba(255, 255, 255, 0.85);
-  backdrop-filter: blur(15px);
+  background: rgba(255, 255, 255, 0.85); /* Fondo semitransparente */
+  backdrop-filter: blur(15px);            /* Difuminado */
   padding: 15px 40px;
   display: flex; justify-content: space-between; align-items: center;
   box-shadow: 0 6px 20px rgba(0,0,0,0.06);
-  z-index: 1000;
+  z-index: 1000;          /* Siempre encima */
   transition: var(--transition);
 }
-.navbar:hover { background: rgba(255,255,255,1); }
+.navbar:hover { background: rgba(255,255,255,1); } /* Fondo más sólido al pasar mouse */
 
 .logo img {
   height: 58px;
-  animation: logo-bounce 3s ease-in-out infinite;
+  animation: logo-bounce 3s ease-in-out infinite; /* Animación de rebote */
 }
 
 .nav-links {
-  list-style: none;
+  list-style: none;   /* Quita viñetas */
   display: flex; gap: 35px;
 }
 .nav-links li a {
@@ -56,6 +60,7 @@ body {
   position: relative;
   transition: var(--transition);
 }
+/* Línea animada debajo del enlace */
 .nav-links li a::after {
   content: '';
   position: absolute; bottom: -6px; left: 0;
@@ -67,7 +72,7 @@ body {
 .nav-links li a:hover { color: var(--color-primary); }
 .nav-links li a:hover::after { width: 100%; }
 
-/* Hamburger */
+/* Botón hamburguesa (solo móvil) */
 .menu-toggle { display: none; font-size: 2rem; cursor: pointer; }
 @media (max-width: 768px) {
   .menu-toggle { display: block; }
@@ -86,14 +91,14 @@ body {
 
 /* ================= HERO ================= */
 .hero {
-  height: 100vh;
-  background: url('img/IMG.jpg') no-repeat center/cover;
+  height: 100vh;                                   /* Pantalla completa */
+  background: url('img/IMG.jpg') no-repeat center/cover; /* Imagen de fondo */
   display: flex; align-items: center; justify-content: center;
   text-align: center; color: white;
   position: relative; overflow: hidden;
 }
 .hero::before {
-  content: '';
+  content: '';              /* Oscurece la imagen */
   position: absolute; inset: 0;
   background: rgba(0,0,0,0.55);
   backdrop-filter: blur(3px);
@@ -101,12 +106,12 @@ body {
 .hero-content {
   position: relative; z-index: 1;
   max-width: 750px;
-  animation: hero-fade 1.2s ease forwards;
+  animation: hero-fade 1.2s ease forwards; /* Aparece con efecto */
 }
 .hero-content h1 {
   font-size: clamp(2rem, 6vw, 4rem);
   margin-bottom: 20px;
-  background: var(--gradient);
+  background: var(--gradient);       /* Texto con degradado */
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -148,11 +153,7 @@ body {
   animation: fade-up 1s ease forwards;
 }
 
-
-
-
-
-/* ================== SECCIÓN SOBRE NOSOTROS ================== */
+/* ================= SOBRE NOSOTROS ================= */
 .about {
   position: relative;
   padding: 100px 20px;
@@ -166,14 +167,11 @@ body {
   box-shadow: 0 10px 40px rgba(0,0,0,0.25);
   transition: transform 0.6s ease, box-shadow 0.6s ease;
 }
-
-/* Animación al pasar el mouse */
 .about:hover {
   transform: translateY(-10px) scale(1.02);
   box-shadow: 0 18px 60px rgba(0,0,0,0.35);
 }
-
-/* Decoraciones animadas en el fondo */
+/* Circulos decorativos animados */
 .about::before,
 .about::after {
   content: "";
@@ -185,24 +183,12 @@ body {
   animation: floatBackground 10s infinite alternate ease-in-out;
   z-index: 0;
 }
-
-.about::before {
-  top: -80px;
-  left: -80px;
-}
-
-.about::after {
-  bottom: -80px;
-  right: -80px;
-  animation-delay: 3s;
-}
-
-/* Animación de fondo */
+.about::before { top: -80px; left: -80px; }
+.about::after { bottom: -80px; right: -80px; animation-delay: 3s; }
 @keyframes floatBackground {
   from { transform: translateY(0) scale(1); }
   to { transform: translateY(30px) scale(1.1); }
 }
-
 .about h2 {
   font-size: 2.8rem;
   margin-bottom: 20px;
@@ -214,12 +200,7 @@ body {
   position: relative;
   transition: transform 0.5s ease;
 }
-
-/* Efecto hover en el título */
-.about:hover h2 {
-  transform: scale(1.08);
-}
-
+.about:hover h2 { transform: scale(1.08); }
 .about p {
   font-size: 1.3rem;
   line-height: 1.8;
@@ -230,35 +211,19 @@ body {
   color: rgba(255, 255, 255, 0.9);
   transition: transform 0.5s ease, color 0.5s ease;
 }
-
-/* Efecto hover en el texto */
 .about:hover p {
   transform: translateY(-5px);
   color: #ffffff;
 }
 
-/* Versión responsive */
-@media (max-width: 768px) {
-  .about {
-    padding: 70px 15px;
-  }
-  .about h2 {
-    font-size: 2rem;
-  }
-  .about p {
-    font-size: 1.1rem;
-  }
-}
-
-
 /* ================= CARDS ================= */
+/* Contenedor de tarjetas */
 .cards {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
   gap: 30px;
   perspective: 1200px;
 }
-
 .card {
   position: relative;
   background: rgba(255,255,255,0.95);
@@ -272,20 +237,15 @@ body {
   animation: card-flip-in 0.9s ease forwards;
   overflow: hidden;
 }
-
-/* Animación de entrada PRO */
 @keyframes card-flip-in {
   0%   { opacity: 0; transform: rotateY(90deg) scale(0.9) translateY(50px); filter: blur(8px); }
   60%  { opacity: 1; transform: rotateY(-10deg) scale(1.02) translateY(0); filter: blur(0); }
   100% { opacity: 1; transform: rotateY(0deg) scale(1); }
 }
-
-/* Hover efecto PRO en desktop */
 .card:hover {
   transform: perspective(1200px) rotateX(8deg) rotateY(-8deg) scale(1.07);
   box-shadow: 0 25px 50px rgba(0,0,0,0.3);
 }
-
 /* Glow dinámico */
 .card::before {
   content: "";
@@ -300,67 +260,26 @@ body {
   z-index: -1;
   animation: glow-shift 5s ease infinite;
 }
-
 .card:hover::before { opacity: 1; }
-
 @keyframes glow-shift {
   0%   { background-position: 0% 50%; }
   50%  { background-position: 100% 50%; }
   100% { background-position: 0% 50%; }
 }
 
-/* ================= RESPONSIVE ================= */
-@media (max-width: 768px) {
-  .card {
-    transform: translateY(40px) scale(0.95);
-  }
-
-  .card:hover {
-    transform: scale(1.05); /* hover más sutil */
-    box-shadow: 0 14px 35px rgba(0,0,0,0.2);
-  }
-
-  .card::before {
-    filter: blur(15px); /* glow más suave en móvil */
-  }
-}
-
-@media (max-width: 480px) {
-  .card {
-    padding: 25px;
-    border-radius: 18px;
-  }
-
-  .card:hover {
-    transform: scale(1.03);
-  }
-}
-
-
-
-
-
-
-
-
-/* ==================== TESTIMONIOS ==================== */
-.testimonials {
-  background: #f1f1f1;
-}
-
+/* ================= TESTIMONIOS ================= */
+.testimonials { background: #f1f1f1; }
 .testimonials h2 {
   font-size: 2rem;
   margin-bottom: 30px;
   color: #222;
 }
-
 .testimonials-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
   gap: 20px;
   margin-top: 20px;
 }
-
 .testimonial {
   background: rgb(178, 220, 228);
   padding: 25px;
@@ -369,59 +288,14 @@ body {
   font-style: italic;
   transition: transform 0.3s, box-shadow 0.3s;
 }
-
 .testimonial:hover {
   transform: translateY(-6px);
   box-shadow: 0 8px 20px rgba(0,0,0,0.15);
 }
-
 .testimonial h4 {
   margin-top: 15px;
   font-weight: 600;
   color: #1abc9c;
-}
-
-
-
-/* ================= ABOUT ================= */
-.about p {
-  max-width: 900px; margin: 0 auto;
-  font-size: 1.15rem; line-height: 1.8;
-  padding: 0 15px;
-  opacity: 0; transform: translateY(30px);
-  animation: fade-up 1s ease forwards;
-}
-
-/* ================= CONTACT ================= */
-.contact form {
-  max-width: 750px; margin: 0 auto;
-  display: flex; flex-direction: column; gap: 25px;
-  opacity: 0; transform: translateY(30px);
-  animation: fade-up 1s ease forwards;
-}
-.contact input, .contact textarea {
-  padding: 18px; border-radius: 20px;
-  border: 1px solid #ddd; font-size: 1.15rem;
-  transition: var(--transition);
-}
-.contact input:focus, .contact textarea:focus {
-  border-color: var(--color-primary);
-  box-shadow: 0 0 20px rgba(16,185,129,0.35);
-  outline: none;
-}
-.contact button {
-  padding: 18px 40px;
-  border-radius: 50px;
-  font-weight: 700; border: none;
-  background: var(--gradient);
-  background-size: 400% 100%;
-  color: white; cursor: pointer;
-  transition: var(--transition);
-}
-.contact button:hover {
-  transform: scale(1.08);
-  background-position: right center;
-  box-shadow: 0 12px 35px rgba(16,185,129,0.4);
 }
 
 /* ================= FOOTER ================= */
@@ -457,7 +331,7 @@ body {
 .footer-contact a:hover { color: #22c55e; transform: scale(1.08); }
 .footer-contact a:hover::after { width: 100%; }
 
-/* ================= WHATSAPP ================= */
+/* ================= WHATSAPP CTA ================= */
 .whatsapp-section {
   text-align: center;
   background-color: #0b3d91;
@@ -500,14 +374,13 @@ body {
   box-shadow: var(--shadow-lg);
   transition: var(--transition);
 }
-.whatsapp-button img { width: 26px; height: 26px; }
 .whatsapp-button:hover {
   transform: translateY(-3px) scale(1.06);
   background-color: #1ebe57;
   box-shadow: var(--shadow-hover);
 }
 
-/* ================= ANIMATIONS ================= */
+/* ================= ANIMACIONES ================= */
 @keyframes fade-up { 
   0%{opacity:0;transform:translateY(30px);} 
   100%{opacity:1;transform:translateY(0);} 

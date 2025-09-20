@@ -1,19 +1,23 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Landing Page Profesional</title>
-  <link rel="stylesheet" href="styles.css">
+  <!-- Configuración básica de la página -->
+  <meta charset="UTF-8"> <!-- Soporte para acentos y caracteres especiales -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Responsividad en móviles -->
+  <title>Landing Page Profesional</title> <!-- Título en la pestaña del navegador -->
+  <link rel="stylesheet" href="styles.css"> <!-- Archivo CSS externo -->
 </head>
 <body>
 
   <!-- ================= NAVBAR ================= -->
   <nav class="navbar">
     <div class="logo">
+      <!-- Logo de la empresa -->
       <img src="img/logo.webp" alt="Logo de la empresa">
     </div>
+    <!-- Menú hamburguesa para móviles -->
     <div class="menu-toggle" id="menu-toggle">&#9776;</div>
+    <!-- Enlaces de navegación -->
     <ul class="nav-links" id="nav-links">
       <li><a href="#hero">Inicio</a></li>
       <li><a href="#services">Servicios</a></li>
@@ -24,22 +28,22 @@
 
   <!-- ================= HERO ================= -->
   <section class="hero" id="hero">
-    <div class="overlay"></div>
+    <div class="overlay"></div> <!-- Efecto de superposición -->
     <div class="hero-content">
       <h1>🚀 Potencia tu Experiencia Hoy</h1>
       <p>Certificaciones rápidas y confiables para ganar licitaciones con el Estado.</p>
+      <!-- Botón de acción -->
       <a href="#contact" class="btn">Obtener Certificación</a>
     </div>
   </section>
 
-
-
   <!-- ================= SERVICES ================= -->
   <section class="section" id="services">
     <h2>Servicios</h2>
+    <!-- Contenedor de las cards -->
     <div class="cards">
+      <!-- Cada card representa una norma ISO -->
       <div class="card">
-        
         <h3>⭐ ISO 9001</h3>
         <p>Mejora de la calidad y satisfacción del cliente.</p>
       </div>
@@ -88,29 +92,27 @@
         <p>Gestión del Riesgo</p>
       </div>
     </div>
-
   </section>
 
   <!-- ================= TESTIMONIOS ================= -->
-<section class="section testimonials" id="testimonials">
-  <h2>Lo que dicen nuestros clientes 👥</h2>
-  <div class="testimonials-grid">
-    <div class="testimonial">
-      <p>"Gracias a INGEDUCA logramos certificar a tiempo y ganamos una licitación."</p>
-      <h4>— Empresa SofIA</h4>
+  <section class="section testimonials" id="testimonials">
+    <h2>Lo que dicen nuestros clientes 👥</h2>
+    <!-- Contenedor de testimonios -->
+    <div class="testimonials-grid">
+      <div class="testimonial">
+        <p>"Gracias a INGEDUCA logramos certificar a tiempo y ganamos una licitación."</p>
+        <h4>— Empresa SofIA</h4>
+      </div>
+      <div class="testimonial">
+        <p>"Proceso rápido, seguro y confiable. Muy recomendados."</p>
+        <h4>— Cliente Jesus Servantes Robledo</h4>
+      </div>
+      <div class="testimonial">
+        <p>"Un servicio profesional que nos dio confianza desde el primer día."</p>
+        <h4>— Empresa Santrix</h4>
+      </div>
     </div>
-    <div class="testimonial">
-      <p>"Proceso rápido, seguro y confiable. Muy recomendados."</p>
-      <h4>— Cliente Jesus Servantes Robledo</h4>
-    </div>
-    <div class="testimonial">
-      <p>"Un servicio profesional que nos dio confianza desde el primer día."</p>
-      <h4>— Empresa Santrix</h4>
-    </div>
-  </div>
-</section>
-
-
+  </section>
 
   <!-- ================= ABOUT ================= -->
   <section class="section about" id="about">
@@ -130,6 +132,7 @@
   <div class="whatsapp-section">
     <h2>¿Listo para certificarte?</h2>
     <p>Escríbenos por WhatsApp y accede ahora al pack más completo del 2025.</p>
+    <!-- Botón directo a WhatsApp -->
     <a href="https://wa.me/51973751851" 
        class="whatsapp-button" 
        target="_blank" 
@@ -143,13 +146,15 @@
     <div class="footer-content">
       <p>© 2025 Cursos INGEDUCA. Todos los derechos reservados.</p>
       <div class="footer-contact">
+        <!-- Correo de contacto -->
         <a href="mailto:contacto@ingeduca.com">✉ contacto@ingeduca.com</a>
+        <!-- Link directo a WhatsApp -->
         <a href="https://wa.me/51973751851" target="_blank" rel="noopener noreferrer">💬 WhatsApp</a>
       </div>
     </div>
   </footer>
-  <script src="scrip.js"></script>
-  
 
+  <!-- Archivo JS para animaciones o menú responsive -->
+  <script src="scrip.js"></script>
 </body>
 </html>
